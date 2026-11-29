@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Inter, Shadows_Into_Light } from "next/font/google";
+import localFont from "next/font/local";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -13,15 +13,18 @@ import "../globals.css";
 // ID de mesure GA4 (repris de l'ancien index.html du site Vite).
 const GA_ID = "G-FZPDLKGZXS";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+// Polices embarquées dans le repo (app/fonts, licence SIL OFL, via Fontsource)
+// plutôt que next/font/google : aucun téléchargement chez Google au build,
+// qui échouait de façon intermittente sur le builder Gandi.
+const inter = localFont({
+  src: "../fonts/inter-latin-wght-normal.woff2", // police variable 100–900
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const shadowsIntoLight = Shadows_Into_Light({
-  subsets: ["latin"],
+const shadowsIntoLight = localFont({
+  src: "../fonts/shadows-into-light-latin-400-normal.woff2",
   weight: "400",
   variable: "--font-shadows-into-light",
   display: "swap",
