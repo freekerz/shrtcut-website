@@ -1,11 +1,10 @@
 "use client";
 
-import emailjs from "@emailjs/browser";
 import { AlertCircle, CheckCircle, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { EMAILJS_CONFIG } from "@/lib/emailjs";
+import { CONTACT_CONFIG } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -27,7 +26,7 @@ const ContactForm = () => {
       "",
       `${formData.name} — ${formData.email}${formData.phone ? ` — ${formData.phone}` : ""}`,
     ].join("\n");
-    return `mailto:${EMAILJS_CONFIG.TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${CONTACT_CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -36,23 +35,24 @@ const ContactForm = () => {
     setSendFailed(false);
 
     try {
-      emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
-
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        phone: formData.phone || t("contact.form.notProvided"),
-        offer_type: formData.offerType || t("contact.form.notSpecified"),
-        message: formData.project,
-        subject: `${t("contact.form.subject")} - ${formData.offerType || t("contact.form.generalRequest")}`,
-        to_email: EMAILJS_CONFIG.TO_EMAIL,
-      };
-
-      await emailjs.send(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        templateParams,
-      );
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: CONTACT_CONFIG.WEB3FORMS_ACCESS_KEY,
+          subject: `${t("contact.form.subject")} - ${formData.offerType || t("contact.form.generalRequest")}`,
+          from_name: "Shrtcut.ai",
+          name: formData.name,
+          email: formData.email, // permet de répondre directement au prospect
+          phone: formData.phone || t("contact.form.notProvided"),
+          offer: formData.offerType || t("contact.form.notSpecified"),
+          message: formData.project,
+        }),
+      });
+      const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || !json?.success) {
+        throw new Error(`Web3Forms error (HTTP ${res.status})`);
+      }
 
       setStatus("success");
       setTimeout(() => {
@@ -181,7 +181,7 @@ const ContactForm = () => {
               className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-center text-sm text-red-400"
             >
               {t.rich("contact.form.errorFallback", {
-                email: EMAILJS_CONFIG.TO_EMAIL,
+                email: CONTACT_CONFIG.CONTACT_EMAIL,
                 link: (chunks) => (
                   <a href={fallbackMailto()} className="font-semibold text-white underline">
                     {chunks}
