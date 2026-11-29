@@ -15,10 +15,25 @@ const ContactForm = () => {
   const t = useTranslations();
   const [formData, setFormData] = useState(INITIAL);
   const [status, setStatus] = useState<Status>("idle");
+  // Reste affiché après un échec (même quand le bouton repasse à "idle") pour
+  // que le visiteur ait toujours un moyen de nous joindre.
+  const [sendFailed, setSendFailed] = useState(false);
+
+  // Lien mailto pré-rempli avec le message du visiteur, en secours si l'envoi échoue.
+  const fallbackMailto = () => {
+    const subject = `${t("contact.form.subject")} - ${formData.offerType || t("contact.form.generalRequest")}`;
+    const body = [
+      formData.project,
+      "",
+      `${formData.name} — ${formData.email}${formData.phone ? ` — ${formData.phone}` : ""}`,
+    ].join("\n");
+    return `mailto:${EMAILJS_CONFIG.TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
+    setSendFailed(false);
 
     try {
       emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
@@ -47,6 +62,7 @@ const ContactForm = () => {
     } catch (error) {
       console.error("Error sending email:", error);
       setStatus("error");
+      setSendFailed(true);
       setTimeout(() => setStatus("idle"), 5000);
     }
   };
@@ -159,9 +175,19 @@ const ContactForm = () => {
               {t("contact.form.success")}
             </div>
           )}
-          {status === "error" && (
-            <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-center text-sm text-red-400">
-              {t("contact.form.error")}
+          {sendFailed && (
+            <div
+              role="alert"
+              className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-center text-sm text-red-400"
+            >
+              {t.rich("contact.form.errorFallback", {
+                email: EMAILJS_CONFIG.TO_EMAIL,
+                link: (chunks) => (
+                  <a href={fallbackMailto()} className="font-semibold text-white underline">
+                    {chunks}
+                  </a>
+                ),
+              })}
             </div>
           )}
         </form>

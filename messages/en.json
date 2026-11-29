@@ -227,6 +227,7 @@
       "sending": "Sending...",
       "success": "Message sent! We will contact you soon.",
       "error": "An error occurred. Please try again.",
+      "errorFallback": "Your message could not be sent. Please email us directly at <link>{email}</link>: your message is already filled in, just hit send.",
       "subject": "New contact from Shrtcut.ai",
       "generalRequest": "General request",
       "notProvided": "Not provided",

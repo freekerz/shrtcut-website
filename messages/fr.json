@@ -227,6 +227,7 @@
       "sending": "Envoi en cours...",
       "success": "Message envoyé ! Nous vous recontacterons rapidement.",
       "error": "Une erreur est survenue. Veuillez réessayer.",
+      "errorFallback": "Votre message n''a pas pu être envoyé. Écrivez-nous directement à <link>{email}</link> : votre message est déjà prêt dans l''email, il suffit de l''envoyer.",
       "subject": "Nouveau contact depuis Shrtcut.ai",
       "generalRequest": "Demande générale",
       "notProvided": "Non renseigné",
