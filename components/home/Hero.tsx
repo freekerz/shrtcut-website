@@ -25,6 +25,8 @@ const Hero = () => {
           <div className="group relative">
             <a
               href="#dev"
+              data-umami-event="cta-dev"
+              data-umami-event-location="hero"
               className="flex w-[350px] transform flex-col items-center rounded-lg bg-blue-600 px-8 py-5 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-blue-700 hover:shadow-xl"
             >
               <span className="mb-1 text-xs uppercase tracking-wide text-blue-100">
@@ -41,6 +43,8 @@ const Hero = () => {
           <div className="group relative">
             <a
               href="#conseil"
+              data-umami-event="cta-conseil"
+              data-umami-event-location="hero"
               className="flex w-[350px] transform flex-col items-center rounded-lg border-2 border-blue-500 bg-transparent px-8 py-5 text-white transition-all duration-300 hover:scale-105 hover:bg-blue-600"
             >
               <span className="mb-1 text-xs uppercase tracking-wide text-blue-300">

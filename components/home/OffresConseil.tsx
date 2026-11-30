@@ -149,6 +149,8 @@ const OffresConseil = () => {
 
                 <a
                   href="#contact"
+                  data-umami-event="cta-contact"
+                  data-umami-event-location={`conseil-${atelierId}`}
                   className="mt-auto w-full transform rounded-lg bg-blue-600 px-8 py-4 text-center font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-blue-700"
                 >
                   {t(`conseil.ateliers.${index}.cta`)}

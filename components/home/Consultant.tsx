@@ -44,6 +44,7 @@ const Consultant = () => {
                 <a
                   href={t("consultant.linkedin")}
                   target="_blank"
+                  data-umami-event="linkedin"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex items-center gap-2 text-blue-400 transition-colors hover:text-blue-300"
                 >

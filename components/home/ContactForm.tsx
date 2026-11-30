@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
 import { CONTACT_CONFIG } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -17,6 +18,8 @@ const ContactForm = () => {
   // Reste affiché après un échec (même quand le bouton repasse à "idle") pour
   // que le visiteur ait toujours un moyen de nous joindre.
   const [sendFailed, setSendFailed] = useState(false);
+  // Pour l'entonnoir Umami : "a commencé à remplir" -> "a envoyé".
+  const [started, setStarted] = useState(false);
 
   // Lien mailto pré-rempli avec le message du visiteur, en secours si l'envoi échoue.
   const fallbackMailto = () => {
@@ -54,6 +57,8 @@ const ContactForm = () => {
         throw new Error(`Web3Forms error (HTTP ${res.status})`);
       }
 
+      // Aucune donnée saisie n'est envoyée à l'analytics : seulement l'offre choisie.
+      trackEvent("contact-submit", { offer: formData.offerType || "none" });
       setStatus("success");
       setTimeout(() => {
         setFormData(INITIAL);
@@ -61,6 +66,7 @@ const ContactForm = () => {
       }, 3000);
     } catch (error) {
       console.error("Error sending email:", error);
+      trackEvent("contact-error");
       setStatus("error");
       setSendFailed(true);
       setTimeout(() => setStatus("idle"), 5000);
@@ -70,6 +76,10 @@ const ContactForm = () => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
+    if (!started) {
+      setStarted(true);
+      trackEvent("contact-start");
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -183,7 +193,7 @@ const ContactForm = () => {
               {t.rich("contact.form.errorFallback", {
                 email: CONTACT_CONFIG.CONTACT_EMAIL,
                 link: (chunks) => (
-                  <a href={fallbackMailto()} className="font-semibold text-white underline">
+                  <a href={fallbackMailto()} data-umami-event="contact-mailto-fallback" className="font-semibold text-white underline">
                     {chunks}
                   </a>
                 ),

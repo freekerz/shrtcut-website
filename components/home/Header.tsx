@@ -31,6 +31,8 @@ const Header = () => {
           </a>
           <a
             href="#contact"
+            data-umami-event="cta-contact"
+            data-umami-event-location="header"
             className="inline-flex rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-700"
           >
             {t("cta.talkToConsultant")}
@@ -42,6 +44,8 @@ const Header = () => {
         <nav className="flex items-center gap-4 sm:hidden">
           <a
             href="#contact"
+            data-umami-event="cta-contact"
+            data-umami-event-location="header-mobile"
             aria-label={t("cta.talkToConsultant")}
             className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-all duration-300 hover:bg-blue-700"
           >

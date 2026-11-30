@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import localFont from "next/font/local";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 
 import { routing } from "@/i18n/routing";
+import { UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from "@/lib/analytics";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 import "../globals.css";
-
-// ID de mesure GA4 (repris de l'ancien index.html du site Vite).
-const GA_ID = "G-FZPDLKGZXS";
 
 // Polices embarquées dans le repo (app/fonts, licence SIL OFL, via Fontsource)
 // plutôt que next/font/google : aucun téléchargement chez Google au build,
@@ -76,8 +74,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         className={`${inter.variable} ${shadowsIntoLight.variable} antialiased`}
       >
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* Analytics sans cookie (Umami Cloud) — voir lib/analytics.ts */}
+        {UMAMI_WEBSITE_ID && (
+          <Script
+            src={UMAMI_SCRIPT_URL}
+            data-website-id={UMAMI_WEBSITE_ID}
+            data-domains={UMAMI_DOMAINS}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
-      <GoogleAnalytics gaId={GA_ID} />
     </html>
   );
 }

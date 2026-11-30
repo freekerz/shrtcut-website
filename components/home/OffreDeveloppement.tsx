@@ -83,6 +83,8 @@ const OffreDeveloppement = () => {
           <div className="text-center">
             <a
               href="#contact"
+              data-umami-event="cta-contact"
+              data-umami-event-location="offre-dev"
               className="inline-block transform rounded-lg bg-blue-600 px-10 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-blue-700 hover:shadow-xl"
             >
               {t("cta.estimateProject")}

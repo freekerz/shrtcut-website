@@ -67,6 +67,6 @@ proxy.ts                             détection de langue + redirection /
 - [ ] Formulaire de contact côté serveur (remplace EmailJS côté client)
 - [ ] Mentions légales
 - [ ] Metadata SEO complètes : OpenGraph, `hreflang`, `sitemap.ts`, `robots.ts`
-- [ ] Google Analytics (`@next/third-parties`)
+- [x] Analytics sans cookie (Umami Cloud, voir `lib/analytics.ts`)
 - [ ] 3 cas clients
 - [ ] Outil d'estimation de projet
