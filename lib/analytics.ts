@@ -10,7 +10,7 @@
 // automatiquement par Umami : rien à coder.
 
 // L'ID du site est public par conception (visible dans le HTML).
-export const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "89b3dd09-b205-443f-a930-59127279b3fe";
+export const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "143da01e-06c7-4878-aa6b-6b84a40cebc4";
 export const UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js";
 // Ne compte que la prod : les visites en local / préproduction sont ignorées.
 export const UMAMI_DOMAINS = "shrtcut.ai,www.shrtcut.ai";
