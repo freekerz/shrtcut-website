@@ -183,7 +183,7 @@
       "lovoice": {
         "name": "Lovoice",
         "sector": "Consumer app",
-        "live": false,
+        "live": true,
         "desc": "A voice-first dating app for French-speaking Europe: iOS and Android, real-time messaging, notifications, and a moderation back office designed for a non-technical operator.",
         "timeline": "Prototype → native app · Apr → Sep 2026"
       },
@@ -230,8 +230,8 @@
     "legal": "Legal notice",
     "email": "go@shrtcut.ai",
     "offers": "Our offers",
-    "location": "Shrtcut SAS\n60 rue François 1er\n75008 Paris",
-    "copyright": "SAS Shrtcut 60 rue François 1er 75008 Paris",
+    "location": "Shrtcut SARL\n60 rue François 1er\n75008 Paris",
+    "copyright": "SARL Shrtcut 60 rue François 1er 75008 Paris",
     "legalTitle": "LEGAL",
     "companyTitle": "COMPANY"
   },
@@ -239,7 +239,7 @@
     "title": "Legal notice",
     "companyDetails": {
       "title": "Company identity",
-      "content": "Société par Actions Simplifiée Shrtcut\n60 rue François 1er\n75008 Paris\nSIREN : 939 463 048 RCS PARIS"
+      "content": "Shrtcut SARL\nSociété à responsabilité limitée\n60 rue François 1er\n75008 Paris\nSIREN : 939 463 048 RCS PARIS"
     },
     "hosting": {
       "title": "Hosting",

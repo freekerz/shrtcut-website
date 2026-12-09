@@ -63,7 +63,14 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
     }),
-    icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    manifest: "/manifest.webmanifest",
   };
 }
 
