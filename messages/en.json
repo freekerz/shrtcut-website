@@ -238,7 +238,8 @@
       "generalRequest": "General request",
       "notProvided": "Not provided",
       "notSpecified": "Not specified",
-      "message": "Message"
+      "message": "Message",
+      "sendAnother": "Send another message"
     }
   },
   "footer": {
