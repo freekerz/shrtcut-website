@@ -9,7 +9,7 @@ const References = () => {
   const t = useTranslations("references");
 
   return (
-    <section id="references" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:py-32">
+    <section id="references" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-24 md:py-32">
       <SectionIntro label={t("sectionTitle")} title={t("title")} className="mb-16" />
 
       <div className="grid gap-6 md:grid-cols-3">

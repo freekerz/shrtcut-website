@@ -16,7 +16,9 @@
       "category": "VOUS AVEZ UN SERVICE À LANCER",
       "promise": "Votre prototype en 2 semaines",
       "tooltip": "En deux semaines, le Sprint produit transforme votre idée en prototype cliquable et chiffré. Ensuite, on le construit."
-    }
+    },
+    "startLabel": "Deux façons de commencer",
+    "next": "Ensuite, on construit votre application et on la fait vivre : <link>voir les 4 offres</link>."
   },
   "header": {
     "offersLink": "Nos offres",
@@ -106,6 +108,20 @@
         "priceNote": "Abonnement mensuel.",
         "delay": "Engagement de un à trois ans",
         "cta": "Parlons de votre application"
+      }
+    },
+    "stages": {
+      "start": {
+        "title": "Démarrer",
+        "desc": "Un premier pas court et concret, selon votre situation."
+      },
+      "build": {
+        "title": "Construire",
+        "desc": "Quand le projet est cadré, on le développe."
+      },
+      "run": {
+        "title": "Faire vivre",
+        "desc": "Les deux parcours mènent ici."
       }
     }
   },

@@ -16,7 +16,9 @@
       "category": "YOU HAVE A SERVICE TO LAUNCH",
       "promise": "Your prototype in 2 weeks",
       "tooltip": "In two weeks, the Product Sprint turns your idea into a clickable, costed prototype. Then we build it."
-    }
+    },
+    "startLabel": "Two ways to start",
+    "next": "Then we build your application and keep it running: <link>see all 4 offers</link>."
   },
   "header": {
     "offersLink": "Our offers",
@@ -106,6 +108,20 @@
         "priceNote": "Monthly subscription.",
         "delay": "One- to three-year commitment",
         "cta": "Let's talk about your application"
+      }
+    },
+    "stages": {
+      "start": {
+        "title": "Start",
+        "desc": "A short, concrete first step, depending on where you are."
+      },
+      "build": {
+        "title": "Build",
+        "desc": "Once the project is scoped, we build it."
+      },
+      "run": {
+        "title": "Keep it running",
+        "desc": "Both paths lead here."
       }
     }
   },

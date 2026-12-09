@@ -10,7 +10,7 @@ const Methode = () => {
 
   return (
     <section id="methode" className="scroll-mt-20 border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <SectionIntro label={t("sectionTitle")} title={t("title")} className="mb-16" />
 
         <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">

@@ -87,7 +87,7 @@ const ContactForm = () => {
 
   return (
     <section id="contact" className="scroll-mt-20 border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div className="flex flex-col gap-6">
           <h2 className="font-display text-5xl leading-none font-extrabold tracking-[-0.04em] md:text-7xl">
             {t("contact.title")}

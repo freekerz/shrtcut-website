@@ -17,7 +17,7 @@ const Consultant = () => {
 
   return (
     <section id="consultant" className="scroll-mt-20 border-y border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[180px_1fr] md:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-[180px_1fr] md:gap-16">
         <div className="flex flex-col gap-4">
           <div className="aspect-square w-36 overflow-hidden rounded-2xl border border-line bg-paper md:w-full">
             <Image

@@ -12,7 +12,7 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <a href="#top" aria-label="Shrtcut" className="text-ink">
           <Logo className="text-[26px]" />
         </a>

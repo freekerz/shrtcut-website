@@ -14,7 +14,7 @@ const Hero = () => {
   ] as const;
 
   return (
-    <section id="top" className="mx-auto max-w-6xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+    <section id="top" className="mx-auto max-w-7xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
       <h1 className="max-w-5xl font-display text-[44px] leading-[1.02] font-extrabold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[84px]">
         {t.rich("hero.tagline", {
           strong: (chunks) => <span className="marker">{chunks}</span>,
@@ -23,7 +23,8 @@ const Hero = () => {
       </h1>
       <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone md:text-xl">{t("hero.subtitle")}</p>
 
-      <div className="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+      <p className="mt-12 mb-4 font-mono text-[13px] tracking-[0.08em] text-stone uppercase">{t("hero.startLabel")}</p>
+      <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
         {ctas.map(({ href, event, key, primary }) => (
           <a
             key={key}
@@ -50,9 +51,19 @@ const Hero = () => {
         ))}
       </div>
 
+      <p className="mt-5 max-w-3xl text-stone">
+        {t.rich("hero.next", {
+          link: (chunks) => (
+            <a href="#offres" className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal-text">
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
+
       <a
         href="#consultant"
-        className="mt-14 inline-flex items-center gap-2 font-mono text-sm text-stone transition-colors hover:text-ink"
+        className="mt-12 inline-flex items-center gap-2 font-mono text-sm text-stone transition-colors hover:text-ink"
       >
         {t("hero.who")} <span aria-hidden="true">↓</span>
       </a>

@@ -8,7 +8,7 @@ const Securite = () => {
   const points = t.raw("points") as string[];
 
   return (
-    <section id="securite" className="mx-auto grid max-w-6xl scroll-mt-20 gap-12 px-6 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
+    <section id="securite" className="mx-auto grid max-w-7xl scroll-mt-20 gap-12 px-6 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
       <SectionIntro label={t("sectionTitle")} title={t("title")} intro={t("intro")} />
 
       <div>
