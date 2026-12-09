@@ -17,14 +17,15 @@ const Consultant = () => {
 
   return (
     <section id="consultant" className="scroll-mt-20 border-y border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[280px_1fr] md:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[180px_1fr] md:gap-16">
         <div className="flex flex-col gap-4">
-          <div className="aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-2xl border border-line bg-paper">
+          <div className="aspect-square w-36 overflow-hidden rounded-2xl border border-line bg-paper md:w-full">
             <Image
               src={davidPhoto}
               alt={t("name")}
-              width={280}
-              height={350}
+              width={180}
+              height={180}
+              sizes="180px"
               placeholder="blur"
               className="h-full w-full object-cover object-center"
             />
