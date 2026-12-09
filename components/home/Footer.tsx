@@ -1,60 +1,67 @@
 import { useTranslations } from "next-intl";
 
+import Logo from "@/components/Logo";
 import { Link } from "@/i18n/navigation";
+
+const OFFERS = ["audit", "sprint", "build", "run"] as const;
 
 const Footer = () => {
   const t = useTranslations();
   const currentYear = new Date().getFullYear();
 
+  const heading = "mb-4 font-mono text-xs tracking-[0.08em] text-paper/60 uppercase";
+  const link = "text-sm text-paper/80 transition-colors hover:text-paper";
+
   return (
-    <footer className="border-t border-gray-800 bg-[#0a0a0a] px-6 py-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8 grid gap-8 md:grid-cols-4">
+    <footer className="bg-ink text-paper">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid gap-10 md:grid-cols-4">
           <div>
-            <h3 className="mb-3 text-2xl font-bold text-white">Shrtcut</h3>
-            <p className="text-sm text-gray-400">
+            <Logo className="text-3xl" />
+            <p className="mt-4 text-sm leading-relaxed text-paper/70">
               {t.rich("hero.tagline", {
-                strong: (chunks) => <strong>{chunks}</strong>,
-                em: (chunks) => <em>{chunks}</em>,
+                strong: (chunks) => <>{chunks}</>,
+                em: (chunks) => <>{chunks}</>,
               })}
             </p>
           </div>
 
           <div>
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-300">
-              {t("footer.offers")}
-            </h4>
-            <div className="flex flex-col gap-2">
-              <a href="#dev" className="text-left text-sm text-gray-400 transition-colors hover:text-blue-400">
-                {t("header.devLink")}
-              </a>
-              <a href="#conseil" className="text-left text-sm text-gray-400 transition-colors hover:text-blue-400">
-                {t("header.conseilLink")}
-              </a>
-            </div>
+            <h2 className={heading}>{t("footer.offers")}</h2>
+            <ul className="flex flex-col gap-2">
+              {OFFERS.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`} className={link}>
+                    {t(`offres.items.${id}.name`)}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-300">
-              {t("footer.legalTitle")}
-            </h4>
-            <Link
-              href="/mentions-legales"
-              className="text-sm text-gray-400 transition-colors hover:text-blue-400"
-            >
-              {t("footer.legal")}
-            </Link>
+            <h2 className={heading}>{t("footer.legalTitle")}</h2>
+            <ul className="flex flex-col gap-2">
+              <li>
+                <Link href="/mentions-legales" className={link}>
+                  {t("footer.legal")}
+                </Link>
+              </li>
+              <li>
+                <a href={`mailto:${t("footer.email")}`} className={link}>
+                  {t("footer.email")}
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div>
-            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-300">
-              {t("footer.companyTitle")}
-            </h4>
-            <p className="whitespace-pre-line text-sm text-gray-400">{t("footer.location")}</p>
+            <h2 className={heading}>{t("footer.companyTitle")}</h2>
+            <p className="text-sm leading-relaxed whitespace-pre-line text-paper/80">{t("footer.location")}</p>
           </div>
         </div>
 
-        <p className="text-xs text-gray-600">
+        <p className="mt-12 border-t border-paper/15 pt-6 font-mono text-xs text-paper/50">
           © {currentYear} Shrtcut — {t("footer.rights")}
         </p>
       </div>

@@ -6,9 +6,9 @@ import Footer from "@/components/home/Footer";
 import Header from "@/components/home/Header";
 import Hero from "@/components/home/Hero";
 import JsonLd from "@/components/home/JsonLd";
-import OffreDeveloppement from "@/components/home/OffreDeveloppement";
-import OffresConseil from "@/components/home/OffresConseil";
-import ProcessDeveloppement from "@/components/home/ProcessDeveloppement";
+import Methode from "@/components/home/Methode";
+import Offres from "@/components/home/Offres";
+import Securite from "@/components/home/Securite";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -24,16 +24,17 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <div className="min-h-screen bg-[#121212]">
+    <div className="min-h-screen bg-paper text-ink">
       <JsonLd locale={locale} />
       <Header />
+      <main>
       <Hero />
-      {/* Consultant placé juste après le Hero (ordre de l'ancien HomeRefonte) */}
       <Consultant />
-      <OffreDeveloppement />
-      <ProcessDeveloppement />
-      <OffresConseil />
+      <Offres />
+      <Methode />
+      <Securite />
       <ContactForm />
+      </main>
       <Footer />
     </div>
   );

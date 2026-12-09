@@ -8,8 +8,8 @@ Seul le domaine de prod (`shrtcut.ai`) est compté : le local n'apparaît pas.
 
 | Événement | Quand | Propriété |
 |---|---|---|
-| `cta-contact` | clic sur un bouton menant au formulaire | `location` : `header`, `header-mobile`, `offre-dev`, `conseil-<atelier>` |
-| `cta-dev` / `cta-conseil` | clic sur les 2 boutons du hero | `location` : `hero` |
+| `cta-contact` | clic sur un bouton menant au formulaire | `location` : `header`, `header-mobile`, `offre-audit`, `offre-sprint`, `offre-build`, `offre-run` |
+| `cta-audit` / `cta-sprint` | clic sur les 2 boutons du hero | `location` : `hero` |
 | `linkedin` | clic sur le LinkedIn du consultant | — |
 | `contact-start` | premier caractère saisi dans le formulaire | — |
 | `contact-submit` | formulaire envoyé avec succès (**conversion**) | `offer` : offre choisie |

@@ -1,91 +1,61 @@
 import { useTranslations } from "next-intl";
 
 /**
- * Hero. `hero.tagline` contient des balises <strong><em> : rendu via t.rich
- * (remplace le <Trans> d'i18next). Les CTA sont des ancres vers #dev / #conseil.
+ * Hero. `hero.tagline` contient <strong><em> : la partie forte est rendue en
+ * « coup de marqueur » orange. Les deux CTA mènent aux deux parcours de la
+ * section offres : #audit (appli existante) et #sprint (nouveau service).
  */
 const Hero = () => {
   const t = useTranslations();
 
+  const ctas = [
+    { href: "#audit", event: "cta-audit", key: "ctaExisting", primary: true },
+    { href: "#sprint", event: "cta-sprint", key: "ctaNew", primary: false },
+  ] as const;
+
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen -translate-y-24 select-none items-center justify-center bg-gradient-to-b from-[#1a1a1a] to-[#121212] px-6 py-20 sm:translate-y-0 sm:py-20"
-    >
-      <div className="mx-auto max-w-5xl text-center">
-        <h1 className="mb-8 text-3xl font-normal leading-tight text-white md:text-4xl lg:text-5xl">
-          {t.rich("hero.tagline", {
-            strong: (chunks) => <strong>{chunks}</strong>,
-            em: (chunks) => <em>{chunks}</em>,
-          })}
-        </h1>
+    <section id="top" className="mx-auto max-w-6xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+      <h1 className="max-w-5xl font-display text-[44px] leading-[1.02] font-extrabold tracking-[-0.04em] text-ink sm:text-6xl lg:text-[84px]">
+        {t.rich("hero.tagline", {
+          strong: (chunks) => <span className="marker">{chunks}</span>,
+          em: (chunks) => <>{chunks}</>,
+        })}
+      </h1>
+      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone md:text-xl">{t("hero.subtitle")}</p>
 
-        {/* CTAs — 2 portes d'entrée */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <div className="group relative">
-            <a
-              href="#dev"
-              data-umami-event="cta-dev"
-              data-umami-event-location="hero"
-              className="flex w-[350px] transform flex-col items-center rounded-lg bg-blue-600 px-8 py-5 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-blue-700 hover:shadow-xl"
-            >
-              <span className="mb-1 text-xs uppercase tracking-wide text-blue-100">
-                {t("hero.ctaDev.category")}
-              </span>
-              <span className="text-lg font-semibold">{t("hero.ctaDev.promise")}</span>
-            </a>
-            <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-3 w-96 -translate-x-1/2 rounded-xl border border-white/10 bg-[#0b1220] px-6 py-4 text-center text-sm leading-relaxed text-white opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100 md:text-base">
-              {t("hero.ctaDev.tooltip")}
-              <span className="absolute -top-2 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0b1220]" />
-            </div>
-          </div>
-
-          <div className="group relative">
-            <a
-              href="#conseil"
-              data-umami-event="cta-conseil"
-              data-umami-event-location="hero"
-              className="flex w-[350px] transform flex-col items-center rounded-lg border-2 border-blue-500 bg-transparent px-8 py-5 text-white transition-all duration-300 hover:scale-105 hover:bg-blue-600"
-            >
-              <span className="mb-1 text-xs uppercase tracking-wide text-blue-300">
-                {t("hero.ctaConseil.category")}
-              </span>
-              <span className="text-lg font-semibold">{t("hero.ctaConseil.promise")}</span>
-            </a>
-            <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-3 w-96 -translate-x-1/2 rounded-xl border border-white/10 bg-[#0b1220] px-6 py-4 text-center text-sm leading-relaxed text-white opacity-0 shadow-2xl transition-opacity duration-150 group-hover:opacity-100 md:text-base">
-              {t("hero.ctaConseil.tooltip")}
-              <span className="absolute -top-2 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-white/10 bg-[#0b1220]" />
-            </div>
-          </div>
-        </div>
-
-        {/* Indicateur de défilement + annotation manuscrite */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-          <div className="flex animate-bounce items-center justify-center">
-            <svg
-              className="h-6 w-6 text-gray-400"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
+      <div className="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+        {ctas.map(({ href, event, key, primary }) => (
           <a
-            href="#consultant"
-            className="relative mx-auto mt-3 block text-slate-200/85 transition-colors hover:text-slate-100"
-            aria-label={t("hero.who")}
+            key={key}
+            href={href}
+            data-umami-event={event}
+            data-umami-event-location="hero"
+            className={`flex flex-col gap-2 rounded-2xl border border-ink p-6 transition-transform hover:-translate-y-0.5 ${
+              primary ? "bg-ink text-paper" : "bg-transparent text-ink"
+            }`}
           >
-            <span className="font-handwritten-shadow handwriting-pencil inline-block -rotate-[11deg] transform select-none text-[2.05rem] sm:text-[2.55rem]">
-              {t("hero.who")}
+            <span className={`font-mono text-xs tracking-[0.08em] uppercase ${primary ? "text-paper/70" : "text-stone"}`}>
+              {t(`hero.${key}.category`)}
+            </span>
+            <span className="flex items-center justify-between gap-3 font-display text-2xl font-bold tracking-[-0.02em]">
+              {t(`hero.${key}.promise`)}
+              <span aria-hidden="true" className={primary ? "text-signal" : "text-signal-text"}>
+                →
+              </span>
+            </span>
+            <span className={`text-sm leading-relaxed ${primary ? "text-paper/75" : "text-stone"}`}>
+              {t(`hero.${key}.tooltip`)}
             </span>
           </a>
-        </div>
+        ))}
       </div>
+
+      <a
+        href="#consultant"
+        className="mt-14 inline-flex items-center gap-2 font-mono text-sm text-stone transition-colors hover:text-ink"
+      >
+        {t("hero.who")} <span aria-hidden="true">↓</span>
+      </a>
     </section>
   );
 };

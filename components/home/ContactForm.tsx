@@ -1,6 +1,5 @@
 "use client";
 
-import { AlertCircle, CheckCircle, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -84,58 +83,69 @@ const ContactForm = () => {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-gray-700 bg-[#121212] px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-blue-500 focus:outline-none";
+    "w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-ink placeholder:text-stone/70 transition-colors focus:border-ink focus:outline-none";
 
   return (
-    <section id="contact" className="scroll-mt-24 bg-[#121212] px-6 py-20">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-12 text-center">
-          <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">{t("contact.title")}</h2>
-          <p className="text-xl text-gray-300">{t("contact.subtitle")}</p>
+    <section id="contact" className="scroll-mt-20 border-t border-line bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <div className="flex flex-col gap-6">
+          <h2 className="font-display text-5xl leading-none font-extrabold tracking-[-0.04em] md:text-7xl">
+            {t("contact.title")}
+          </h2>
+          <p className="text-xl text-stone">{t("contact.subtitle")}</p>
+          <p className="text-stone-dark">
+            <a
+              href={`mailto:${CONTACT_CONFIG.CONTACT_EMAIL}`}
+              data-umami-event="contact-mailto"
+              className="font-semibold text-signal-text underline-offset-4 hover:underline"
+            >
+              {CONTACT_CONFIG.CONTACT_EMAIL}
+            </a>
+          </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-gray-800 bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f] p-8 shadow-2xl md:p-12"
+          className="rounded-2xl border border-line bg-paper p-6 md:p-10"
         >
           <div className="mb-6">
-            <label htmlFor="name" className="mb-2 block text-sm font-semibold text-gray-300">
-              {t("contact.form.name")} <span className="text-red-500">*</span>
+            <label htmlFor="name" className="mb-2 block text-sm font-semibold text-ink">
+              {t("contact.form.name")} <span aria-hidden="true" className="text-signal-text">*</span>
             </label>
             <input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} className={inputClass} />
           </div>
 
           <div className="mb-6">
-            <label htmlFor="email" className="mb-2 block text-sm font-semibold text-gray-300">
-              {t("contact.form.email")} <span className="text-red-500">*</span>
+            <label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink">
+              {t("contact.form.email")} <span aria-hidden="true" className="text-signal-text">*</span>
             </label>
             <input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} className={inputClass} />
           </div>
 
           <div className="mb-6">
-            <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-gray-300">
+            <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-ink">
               {t("contact.form.phone")}
             </label>
             <input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} className={inputClass} />
           </div>
 
           <div className="mb-6">
-            <label htmlFor="offerType" className="mb-2 block text-sm font-semibold text-gray-300">
+            <label htmlFor="offerType" className="mb-2 block text-sm font-semibold text-ink">
               {t("contact.form.offerType")}
             </label>
             <select id="offerType" name="offerType" value={formData.offerType} onChange={handleChange} className={inputClass}>
               <option value="">---</option>
-              <option value={t("contact.form.offers.dev")}>{t("contact.form.offers.dev")}</option>
-              <option value={t("contact.form.offers.mvp")}>{t("contact.form.offers.mvp")}</option>
-              <option value={t("contact.form.offers.ia")}>{t("contact.form.offers.ia")}</option>
-              <option value={t("contact.form.offers.mission")}>{t("contact.form.offers.mission")}</option>
+              <option value={t("contact.form.offers.audit")}>{t("contact.form.offers.audit")}</option>
+              <option value={t("contact.form.offers.sprint")}>{t("contact.form.offers.sprint")}</option>
+              <option value={t("contact.form.offers.build")}>{t("contact.form.offers.build")}</option>
+              <option value={t("contact.form.offers.run")}>{t("contact.form.offers.run")}</option>
               <option value={t("contact.form.offers.other")}>{t("contact.form.offers.other")}</option>
             </select>
           </div>
 
           <div className="mb-8">
-            <label htmlFor="project" className="mb-2 block text-sm font-semibold text-gray-300">
-              {t("contact.form.project")} <span className="text-red-500">*</span>
+            <label htmlFor="project" className="mb-2 block text-sm font-semibold text-ink">
+              {t("contact.form.project")} <span aria-hidden="true" className="text-signal-text">*</span>
             </label>
             <textarea
               id="project"
@@ -152,48 +162,46 @@ const ContactForm = () => {
           <button
             type="submit"
             disabled={status === "sending" || status === "success"}
-            className="flex w-full transform items-center justify-center gap-3 rounded-lg bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-gray-600 disabled:hover:scale-100"
+            className="flex w-full items-center justify-center gap-3 rounded-full bg-ink px-8 py-4 font-semibold text-paper transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {status === "idle" && (
               <>
-                <Send className="h-5 w-5" />
                 {t("contact.form.submit")}
+                <span aria-hidden="true" className="text-signal">→</span>
               </>
             )}
             {status === "sending" && (
               <>
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-paper border-t-transparent" />
                 {t("contact.form.sending")}
               </>
             )}
             {status === "success" && (
               <>
-                <CheckCircle className="h-5 w-5" />
                 {t("contact.form.success")}
               </>
             )}
             {status === "error" && (
               <>
-                <AlertCircle className="h-5 w-5" />
                 {t("contact.form.error")}
               </>
             )}
           </button>
 
           {status === "success" && (
-            <div className="mt-4 rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-center text-sm text-green-400">
+            <div className="mt-4 rounded-xl border border-green-700/30 bg-green-50 p-4 text-center text-sm text-green-800">
               {t("contact.form.success")}
             </div>
           )}
           {sendFailed && (
             <div
               role="alert"
-              className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-center text-sm text-red-400"
+              className="mt-4 rounded-xl border border-red-700/30 bg-red-50 p-4 text-center text-sm text-red-800"
             >
               {t.rich("contact.form.errorFallback", {
                 email: CONTACT_CONFIG.CONTACT_EMAIL,
                 link: (chunks) => (
-                  <a href={fallbackMailto()} data-umami-event="contact-mailto-fallback" className="font-semibold text-white underline">
+                  <a href={fallbackMailto()} data-umami-event="contact-mailto-fallback" className="font-semibold text-ink underline">
                     {chunks}
                   </a>
                 ),

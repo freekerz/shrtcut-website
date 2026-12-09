@@ -1,55 +1,40 @@
-import { Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import Logo from "@/components/Logo";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 
 /**
- * Header fixe. Les anciens boutons "scrollTo" (JS) sont remplacés par des
- * ancres <a href="#..."> : fonctionnent sans JS, meilleures pour le SEO, et le
- * défilement doux est géré par `scroll-behavior: smooth` (globals.css).
+ * Header fixe. Ancres <a href="#..."> : fonctionnent sans JS, le défilement
+ * doux est géré par `scroll-behavior: smooth` (globals.css).
  */
 const Header = () => {
   const t = useTranslations();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-gray-800 bg-[#121212]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a
-          href="#top"
-          className="text-2xl font-bold text-white transition-colors hover:text-blue-400"
-        >
-          Shrtcut<span className="text-blue-500">.</span>
+    <header className="fixed top-0 right-0 left-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <a href="#top" aria-label="Shrtcut" className="text-ink">
+          <Logo className="text-[26px]" />
         </a>
 
-        {/* Navigation desktop */}
-        <nav className="hidden items-center gap-6 sm:flex">
-          <a href="#dev" className="text-gray-300 transition-colors hover:text-white">
-            {t("header.devLink")}
+        <nav className="flex items-center gap-5 md:gap-7">
+          <a href="#offres" className="hidden text-[15px] text-ink transition-colors hover:text-signal-text md:inline">
+            {t("header.offersLink")}
           </a>
-          <a href="#conseil" className="text-gray-300 transition-colors hover:text-white">
-            {t("header.conseilLink")}
+          <a href="#methode" className="hidden text-[15px] text-ink transition-colors hover:text-signal-text md:inline">
+            {t("header.methodLink")}
+          </a>
+          <a href="#securite" className="hidden text-[15px] text-ink transition-colors hover:text-signal-text md:inline">
+            {t("header.securityLink")}
           </a>
           <a
             href="#contact"
             data-umami-event="cta-contact"
             data-umami-event-location="header"
-            className="inline-flex rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[15px] font-semibold text-paper transition-transform hover:-translate-y-0.5"
           >
             {t("cta.talkToConsultant")}
-          </a>
-          <LocaleSwitcher />
-        </nav>
-
-        {/* Navigation mobile */}
-        <nav className="flex items-center gap-4 sm:hidden">
-          <a
-            href="#contact"
-            data-umami-event="cta-contact"
-            data-umami-event-location="header-mobile"
-            aria-label={t("cta.talkToConsultant")}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-all duration-300 hover:bg-blue-700"
-          >
-            <Mail className="h-4 w-4" />
+            <span aria-hidden="true" className="text-signal">→</span>
           </a>
           <LocaleSwitcher />
         </nav>

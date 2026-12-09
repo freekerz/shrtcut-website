@@ -21,10 +21,19 @@ const inter = localFont({
   display: "swap",
 });
 
-const shadowsIntoLight = localFont({
-  src: "../fonts/shadows-into-light-latin-400-normal.woff2",
-  weight: "400",
-  variable: "--font-shadows-into-light",
+// Titres : Bricolage Grotesque (variable, axes opsz + wght 200–800).
+const bricolage = localFont({
+  src: "../fonts/bricolage-grotesque-latin-opsz-normal.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+// Étiquettes et détails : JetBrains Mono (variable 100–800).
+const jetbrains = localFont({
+  src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -71,7 +80,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html lang={locale}>
       <body
-        className={`${inter.variable} ${shadowsIntoLight.variable} antialiased`}
+        className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable} bg-paper text-ink antialiased`}
       >
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         {/* Analytics sans cookie (Umami Cloud) — voir lib/analytics.ts */}

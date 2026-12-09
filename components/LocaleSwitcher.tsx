@@ -7,12 +7,11 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 /**
- * Bascule FR <-> EN en conservant la route courante.
- * Contrairement au LanguageSelector du projet Vite (qui changeait une langue
- * côté client), on navigue ici vers une vraie URL localisée → pré-rendue.
+ * Bascule FR <-> EN en conservant la route courante : on navigue vers une vraie
+ * URL localisée, donc pré-rendue.
  */
 export default function LocaleSwitcher() {
-  const t = useTranslations("nav");
+  const t = useTranslations();
   const pathname = usePathname();
   const params = useParams();
 
@@ -23,9 +22,10 @@ export default function LocaleSwitcher() {
     <Link
       href={pathname}
       locale={other}
-      className="rounded-lg border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+      aria-label={t("header.changeLanguage")}
+      className="rounded-full border border-line-strong px-3 py-1.5 font-mono text-[13px] text-stone transition-colors hover:border-ink hover:text-ink"
     >
-      {t("switchTo")}
+      {t("nav.switchTo")}
     </Link>
   );
 }

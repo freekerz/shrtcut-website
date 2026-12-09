@@ -38,9 +38,10 @@ export default async function JsonLd({ locale }: { locale: string }) {
     knowsAbout: [
       "Développement web",
       "Développement mobile",
-      "Conseil IA",
+      "Maintenance applicative",
+      "Sécurité applicative",
+      "Audit de code",
       "Intelligence artificielle",
-      "MVP",
     ],
   };
 

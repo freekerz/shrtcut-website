@@ -1,195 +1,157 @@
 {
   "meta": {
-    "title": "Shrtcut - AI + 20 years of web & mobile expertise",
-    "description": "Web and mobile application development + AI Consulting. Guaranteed delivery in 15 days. Expert with 20 years of experience."
+    "title": "Shrtcut - Business applications designed, maintained and secured",
+    "description": "Design, development, maintenance and security of web and mobile applications, by an expert with 20 years of experience. Express audit of your application in 48 hours."
   },
   "hero": {
-    "tagline": "Shrtcut is <strong><em>20 years of web and mobile expertise</em></strong>, boosted by <strong><em>AI</em></strong>, at your service.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "Book a workshop",
+    "tagline": "Your business applications, <strong><em>designed, maintained and secured</em></strong>.",
+    "subtitle": "20 years of web and mobile expertise, and a single senior point of contact, from the first call to maintenance.",
     "who": "Who is Shrtcut?",
-    "ctaDev": {
-      "category": "WEB & MOBILE DEVELOPMENT",
-      "promise": "Your app in 15 days",
-      "tooltip": "Whatever the size of your project, let's start with a functional brick. Designed, developed and delivered in 2 weeks."
+    "ctaExisting": {
+      "category": "YOU ALREADY HAVE AN APPLICATION",
+      "promise": "Express audit in 48 hours",
+      "tooltip": "It is ageing, your provider has left, or you want to know where you stand: a full report in 48 hours, for €1,950 excl. VAT."
     },
-    "ctaConseil": {
-      "category": "CONSULTING",
-      "promise": "Clarify, prioritize, concretize",
-      "tooltip": "Clarify needs and propose the right technical solution. It's been our job for 20 years."
+    "ctaNew": {
+      "category": "YOU HAVE A SERVICE TO LAUNCH",
+      "promise": "Your prototype in 2 weeks",
+      "tooltip": "In two weeks, the Product Sprint turns your idea into a clickable, costed prototype. Then we build it."
     }
   },
   "header": {
-    "devLink": "Web & Mobile Development",
-    "conseilLink": "Consulting",
+    "offersLink": "Our offers",
+    "methodLink": "Method",
+    "securityLink": "Security",
     "changeLanguage": "Change language",
     "contactUs": "Contact us"
   },
   "cta": {
-    "estimateProject": "Can we split my project into bricks?",
     "talkToConsultant": "Contact"
   },
-  "developpement": {
-    "sectionTitle": "Application Design and Development",
-    "title": "Your web or mobile application in <u>15 days</u>.",
-    "subtitle": "We reduce your project together to its first essential functional brick. Designed, developed and delivered in 2 weeks.",
-    "price": "€5,000 excl. VAT",
-    "priceNote": "Guaranteed budget — no overruns",
-    "duration": "2 weeks",
-    "guaranteesSubtitle": "Budget and deadline guaranteed",
-    "whyTitle": "Why 2 weeks?",
-    "whyPoints": [
-      "We firmly believe in \"less is more\". Reducing your project to its essentials is a very instructive exercise. Don't worry, we have the methods to help you.",
-      "Delays are missed opportunities. Projects that ship are always better than the others.",
-      "There's a reason why 2 weeks is the standard duration of a sprint in Agile methodology: no tunnel effect. We deliver concrete results quickly to test your app quickly!",
-      "Everything is faster today thanks to the alliance of human expertise and artificial intelligence. In 2 weeks we guarantee we can code and deliver the 1st essential and functional brick of your project."
-    ],
-    "guaranteesTitle": "Our guarantees:",
-    "guarantees": [
-      "Guaranteed budget: €5000 excl. VAT — no overruns",
-      "Guaranteed deadline: 2 weeks of development — no overruns (full refund)",
-      "Delivery of clean code that you own: optimized, robust code that meets standards, ready to be taken over by any competent developer, and ready to serve as the basis for your application's evolution."
-    ],
-    "cta": "Start a project",
-    "bridge": "Need to clarify your idea or priorities?",
-    "bridgeLink": "Discover our consulting offers"
+  "offres": {
+    "sectionTitle": "Our offers",
+    "title": "Two starting points, one application that keeps running well.",
+    "subtitle": "Whether your application already exists or is still to be created, we start with a short, concrete first step. Then we build it and keep it running.",
+    "labels": {
+      "forWho": "Who it is for",
+      "includes": "What you get",
+      "price": "Price",
+      "delay": "Timeline"
+    },
+    "paths": {
+      "existing": "You already have an application",
+      "new": "You have a new service to launch",
+      "run": "Both paths lead here"
+    },
+    "items": {
+      "audit": {
+        "name": "Express Audit",
+        "tagline": "Know where your application stands, in 48 hours.",
+        "forWho": "You have an application in production and a doubt: your provider has left, changes cost more and more, or you must meet a security requirement.",
+        "includes": [
+          "A review of the code, the architecture and the hosting",
+          "Security flaws and outdated dependencies",
+          "Technical debt, costed",
+          "A clear recommendation: take over, fix or rebuild, with an action plan and a price range"
+        ],
+        "price": "€1,950 excl. VAT",
+        "priceNote": "Fixed price. Deducted from your first month of RUN or from the takeover if you continue with us within three months.",
+        "delay": "48 hours",
+        "delayNote": "After we receive access. Nothing is analysed without your written consent.",
+        "cta": "Order an Express Audit"
+      },
+      "sprint": {
+        "name": "Product Sprint",
+        "tagline": "From idea to tested prototype, in two weeks.",
+        "forWho": "You want to launch a new service (customer portal, booking, subscription, internal tool) and need to convince, scope and budget before committing to development.",
+        "includes": [
+          "A scoping workshop with your teams",
+          "The user journeys",
+          "A clickable prototype, tested with your teams",
+          "A development estimate, split into batches"
+        ],
+        "price": "On quote",
+        "priceNote": "Deducted from the build if you continue with us.",
+        "delay": "2 weeks",
+        "cta": "Let's talk about your project"
+      },
+      "build": {
+        "name": "Custom Build",
+        "tagline": "Your application, designed and developed end to end.",
+        "forWho": "You have a scoped product to build: web or mobile application, customer portal, business tool.",
+        "includes": [
+          "Design and UX",
+          "Web or mobile development",
+          "Delivery in batches, with a demo at every step",
+          "Code that you own"
+        ],
+        "price": "On quote",
+        "priceNote": "Budget known before we start.",
+        "delay": "Depends on scope",
+        "cta": "Let's talk about your project"
+      },
+      "run": {
+        "name": "Secure RUN",
+        "tagline": "Your application kept up to date, secured and improved, every month.",
+        "forWho": "The applications we built, and those built by others, after an Express Audit.",
+        "includes": [
+          "Corrective and evolutive maintenance",
+          "Security updates",
+          "Error monitoring",
+          "Vulnerability watch",
+          "A volume of improvements included every month",
+          "A single point of contact"
+        ],
+        "price": "On quote",
+        "priceNote": "Monthly subscription.",
+        "delay": "One- to three-year commitment",
+        "cta": "Let's talk about your application"
+      }
+    }
   },
-  "process": {
-    "sectionTitle": "How does it work?",
+  "methode": {
+    "sectionTitle": "How we work",
+    "title": "A single point of contact, from the first call to maintenance.",
     "steps": [
       {
-        "title": "Discovery call",
-        "description": "We start with a simple 15-minute call to get to know each other and see if your project qualifies for such a 2-week brick breakdown"
+        "title": "We talk",
+        "desc": "Thirty minutes to understand your situation and what is at stake."
       },
       {
-        "title": "Scoping meeting",
-        "description": "If yes, we schedule a 1-hour meeting during which we define this 1st brick in detail"
+        "title": "We audit or prototype",
+        "desc": "An Express Audit for an existing application, a Product Sprint for a new service."
       },
       {
-        "title": "Specifications",
-        "description": "We write detailed technical specifications and have you validate them"
+        "title": "We build",
+        "desc": "Delivery in batches, with a demo at every step and a budget known in advance."
       },
       {
-        "title": "Contract",
-        "description": "Contractualization and online payment of 50% of the amount"
-      },
-      {
-        "title": "Design",
-        "description": "We create the design of your application and have you validate it (1-2 days in general)"
-      },
-      {
-        "title": "Development",
-        "description": "Start of the 15-day development phase"
-      },
-      {
-        "title": "Delivery",
-        "description": "Delivery on our test server or directly on your server (we also guide you on that if needed)!"
-      },
-      {
-        "title": "Final payment",
-        "description": "Payment of the remaining 50% upon going live!"
+        "title": "We keep it running",
+        "desc": "Secure RUN maintains, updates and improves your application, month after month."
       }
     ],
-    "afterTitle": "What's next?",
-    "afterDescription": "You continue with us (we hope) or without us for the following bricks, the code is yours!",
-    "showDetail": "See detailed process",
-    "collapse": "Collapse",
-    "summarySteps": [
-      {
-        "title": "Discovery call",
-        "desc": "15 min to qualify your project"
-      },
-      {
-        "title": "Framing & Design",
-        "desc": "Detailed specs + validated mockups"
-      },
-      {
-        "title": "Development",
-        "desc": "15 days of development"
-      },
-      {
-        "title": "Delivery",
-        "desc": "Go-live + complete source code"
-      }
-    ]
+    "afterTitle": "What about the code?",
+    "afterDescription": "It is yours. You are free to continue with us or without us."
   },
-  "conseil": {
-    "sectionTitle": "Consulting",
-    "title": "Clarify, prioritize, concretize",
-    "longIntro": "The best decisions come from a clear and shared vision.\nI help teams and project leaders get out of the fog, prioritize what matters and transform their challenges into concrete solutions — whether it's a product, a service or an AI project.",
-    "intro": "Dual engineering degree in AI (well before the chatGPT hype) and Aerospace (the rigor of embedded systems), as well as 20 years of experience in software, web and mobile projects.",
-    "expertise": "",
-    "labels": {
-      "schedule": "Schedule",
-      "deliverables": "Deliverables",
-      "option": "Option:"
-    },
-    "ateliers": [
-      {
-        "id": "mvp",
-        "title": "Workshop \"MVP Sprint\" — Clarify your challenges and give shape to your ideas",
-        "intro": "You have an idea, ideas, you don't know where to start, what's relevant, what's complicated, what's essential, what's technically possible with the latest AI technologies or not. The goal of this workshop is to eliminate the superfluous and give you a clarified vision.",
-        "price": "€890 excl. VAT",
-        "duration": "1 day",
-        "deroulement": [
-          "Half a day (3 hours) of exploration and ideation, questioning and constructive criticism, then organization and clarification of ideas",
-          "Half a day (3 hours) of listing and prioritizing features, then designing your MVP"
-        ],
-        "livrables": [
-          "A workshop report with the functional and technical choices made",
-          "A data schema and graphic mockups of the application",
-          "A development estimate broken down into 2-week bricks"
-        ],
-        "cta": "Book this workshop"
-      },
-      {
-        "id": "ia",
-        "title": "Workshop \"AI Express\" — Transform a problem into an AI solution",
-        "intro": "We take one of your particular problems and confront it with innovative but proven AI solutions, to see what can adapt to your business context. We aim here as everywhere for an intelligent and relevant integration of AI, to give you a real advantage.",
-        "price": "€490 excl. VAT",
-        "duration": "Half-day (3h max)",
-        "deroulement": [
-          "Detailed definition of the problem or challenge (\"a well-posed problem is half solved\"): existing, objective, actors, inputs/outputs, constraints",
-          "Search for potentially suitable solutions and pre-selection",
-          "Verdict (choice or not, of a candidate technology)",
-          "Sketch of the technical solution"
-        ],
-        "livrables": [
-          "A workshop report including a summary of the problem, objectives and sketch of the identified AI solution"
-        ],
-        "option": "Development of a POC (Proof of Concept) of the solution, delivered in 48h. €890 excl. VAT",
-        "cta": "Book this workshop"
-      },
-      {
-        "id": "mission",
-        "title": "Consulting Mission — Integrate AI as a Decisive Advantage",
-        "tagline": "Integrate Artificial Intelligence as a decisive advantage in your business",
-        "intro": "Every day new announcements, new tools, new methods... Are you lost? Don't panic. We start from your real needs, and see if AI can be relevant for you, and how. A first 30-minute meeting will already give us a good idea of potential leads.",
-        "firstCall": "A first 30-minute meeting will already give us a good idea of potential leads, and whether it's worth continuing. If so, you'll be in good hands!",
-        "price": "Custom",
-        "methodTitle": "10-step method:",
-        "method": [
-          "Sign a confidentiality agreement",
-          "Audit your business processes, decision systems, and data flows",
-          "Analyze possible optimizations using the most suitable AI technologies taking into account your specific constraints (cloud/local, confidentiality, human in the loop, etc.)",
-          "Choose from 3 optimization scenarios proposed by our consultant:\n  • Maximum impact with minimum process changes\n  • Maximum cost reduction\n  • Complete overhaul of the information system around AI agents",
-          "Customize the chosen solution",
-          "Define the right KPIs (Measurable Objectives)",
-          "Technically specify the solution",
-          "Estimate and validate the budget",
-          "Implement the solution",
-          "Measure impact and results continuously"
-        ],
-        "cta": "Let's talk?"
-      }
-    ]
+  "securite": {
+    "sectionTitle": "Security",
+    "title": "Security is part of the job, not an option.",
+    "intro": "Security requirements keep rising, from your customers as well as from regulation. We build them into every step, from the audit to maintenance.",
+    "points": [
+      "Regular security updates",
+      "Error and incident monitoring",
+      "Good practices applied by default",
+      "A watch on vulnerabilities and regulation",
+      "Documentation ready for an inspection or a customer questionnaire"
+    ],
+    "partner": "For formal penetration tests, we work with a specialised partner."
   },
   "consultant": {
     "sectionTitle": "Who runs Shrtcut?",
     "title": "Consultant",
     "name": "David Lascombe",
     "role": "Founder of Shrtcut",
-    "intro": "In twenty years of digital projects, I've often seen the same thing: promising but fuzzy ideas, or ambitious projects that struggle to find their framework. My role, whether it's application development or consulting, is to bring clarity — understand real needs, connect strategy to concrete solutions and help turn an idea into a feasible project.",
+    "intro": "In twenty years of digital projects, I have often seen the same problems: critical applications ageing for lack of follow-up, providers who leave, projects that struggle to find their framework. My role: design solid applications, then keep them running over time. A single point of contact, from the first call to maintenance: the person who designs your application is the one who keeps it running.",
     "labels": {
       "education": "Education",
       "experience": "Experience",
@@ -214,13 +176,13 @@
       "email": "Email",
       "phone": "Phone (optional)",
       "project": "Tell us about your project",
-      "projectPlaceholder": "Describe your project, your needs, your goals...",
+      "projectPlaceholder": "Describe your application or your project, your needs, your deadlines...",
       "offerType": "Which offer are you interested in?",
       "offers": {
-        "dev": "Application Development (15 days)",
-        "mvp": "MVP Workshop (1 day)",
-        "ia": "AI Workshop (half-day)",
-        "mission": "AI Consulting Mission",
+        "audit": "Express Audit (48 hours)",
+        "sprint": "Product Sprint (2 weeks)",
+        "build": "Custom Build",
+        "run": "Secure RUN (maintenance)",
         "other": "I don't know yet"
       },
       "submit": "Send",
