@@ -168,6 +168,34 @@
     ],
     "linkedin": "https://www.linkedin.com/in/david-l-a7276813/"
   },
+  "references": {
+    "sectionTitle": "Recent work",
+    "title": "Three recent projects, each one started as a prototype.",
+    "live": "In production",
+    "items": {
+      "metpark": {
+        "name": "Metpark",
+        "sector": "Mobility · Public service",
+        "live": true,
+        "desc": "An online customer portal for a parking operator: subscriptions, secure document uploads, payments, back office, and sync with the existing ticketing system. Then an API for the mobile app.",
+        "timeline": "Prototype in ~3 weeks · Jan 2026"
+      },
+      "lovoice": {
+        "name": "Lovoice",
+        "sector": "Consumer app",
+        "live": false,
+        "desc": "A voice-first dating app for French-speaking Europe: iOS and Android, real-time messaging, notifications, and a moderation back office designed for a non-technical operator.",
+        "timeline": "Prototype → native app · Apr → Sep 2026"
+      },
+      "solaar": {
+        "name": "Solaar",
+        "sector": "Energy · Quebec",
+        "live": true,
+        "desc": "A solar simulator for Quebec homeowners: AI invoice reading, roof drawing on a map, savings calculation including the Hydro-Québec subsidy, and matching with installers.",
+        "timeline": "POC → MVP in production · Feb → Oct 2026"
+      }
+    }
+  },
   "contact": {
     "title": "Let's talk?",
     "subtitle": "It all starts here.",

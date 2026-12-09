@@ -18,6 +18,9 @@ const Header = () => {
         </a>
 
         <nav className="flex items-center gap-5 md:gap-7">
+          <a href="#references" className="hidden text-[15px] text-ink transition-colors hover:text-signal-text md:inline">
+            {t("nav.caseStudies")}
+          </a>
           <a href="#offres" className="hidden text-[15px] text-ink transition-colors hover:text-signal-text md:inline">
             {t("header.offersLink")}
           </a>

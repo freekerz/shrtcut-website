@@ -8,6 +8,7 @@ import Hero from "@/components/home/Hero";
 import JsonLd from "@/components/home/JsonLd";
 import Methode from "@/components/home/Methode";
 import Offres from "@/components/home/Offres";
+import References from "@/components/home/References";
 import Securite from "@/components/home/Securite";
 import { routing } from "@/i18n/routing";
 
@@ -30,6 +31,7 @@ export default async function HomePage({
       <main>
       <Hero />
       <Consultant />
+      <References />
       <Offres />
       <Methode />
       <Securite />
