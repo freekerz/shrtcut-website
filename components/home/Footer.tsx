@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import Logo from "@/components/Logo";
 import { Link } from "@/i18n/navigation";
@@ -7,6 +7,7 @@ const OFFERS = ["audit", "sprint", "build", "run"] as const;
 
 const Footer = () => {
   const t = useTranslations();
+  const locale = useLocale();
   const currentYear = new Date().getFullYear();
 
   const heading = "mb-4 font-mono text-xs tracking-[0.08em] text-paper/60 uppercase";
@@ -31,7 +32,7 @@ const Footer = () => {
             <ul className="flex flex-col gap-2">
               {OFFERS.map((id) => (
                 <li key={id}>
-                  <a href={`#${id}`} className={link}>
+                  <a href={`/${locale}#${id}`} className={link}>
                     {t(`offres.items.${id}.name`)}
                   </a>
                 </li>

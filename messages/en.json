@@ -283,5 +283,63 @@
     "estimation": {
       "placeholder": "Project estimation tool — to be built."
     }
+  },
+  "securityPage": {
+    "meta": {
+      "title": "Application security: AI has changed the game — Shrtcut",
+      "description": "Generative AI makes attacks easier and more frequent. Three classic application flaws, well-known breaches, and how to protect yourself."
+    },
+    "kicker": "Application security",
+    "title": "AI has changed the game. The flaws haven't changed.",
+    "intro": [
+      "Every week brings a new breach story. What's new: generative AI tools put techniques that used to require real skills within reach of inexperienced attackers. Finding targets, writing deceptive messages, producing malicious code.",
+      "France's national cybersecurity agency (ANSSI) puts it plainly: these technologies can raise the level, volume and effectiveness of attacks, especially against poorly secured systems.",
+      "The upshot: you are no longer attacked because you are a prime target, but because you are vulnerable. For a large company or a public service, a blind spot in an application is no longer a theoretical risk."
+    ],
+    "anssiLink": "Read the ANSSI summary (in French)",
+    "flawsLabel": "Three classic flaws",
+    "flawsTitle": "The most exploited flaws are nothing exotic.",
+    "flawsIntro": "They have been known for years and are documented by OWASP, the global reference for application security. And they are fixed in the very design of the application.",
+    "labels": {
+      "what": "In plain words",
+      "case": "What happened",
+      "fix": "How we prevent it",
+      "question": "The question to ask yourself"
+    },
+    "flaws": [
+      {
+        "name": "One user sees another user's data",
+        "tech": "Broken access control (IDOR) · #1 in the OWASP Top 10 2025",
+        "what": "A logged-in user changes a number in the address or in a request, and the application returns another customer's file. It checks that the user is logged in, not that the data belongs to them.",
+        "case": "USPS, 2018: an API of the US Postal Service let anyone with a usps.com account view other users' data, about 60 million accounts. First American, 2019: around 800 million real-estate documents (bank statements, ID scans) were accessible by changing a number in a document's address.",
+        "fix": "Every access is checked on the server: does this data belong to this user? Identifiers that cannot be guessed, and automated tests on every endpoint.",
+        "question": "Can a logged-in customer open someone else's file by changing a digit in the address?"
+      },
+      {
+        "name": "A form that talks straight to the database",
+        "tech": "SQL injection · OWASP Top 10 2025",
+        "what": "A poorly protected input field lets an attacker slip in instructions that the database executes: reading, changing or deleting data. The flaw has been known for more than twenty years.",
+        "case": "TalkTalk, 2015: the British telecom operator had the data of nearly 157,000 customers stolen through three vulnerable web pages inherited from an acquisition and never upgraded. The UK regulator issued a record £400,000 fine, ruling the attack preventable with well-known defences.",
+        "fix": "Parameterised queries everywhere: typed text is never executed. Input validation, and an inventory of forgotten old pages.",
+        "question": "Do you know which old pages of your application are still online?"
+      },
+      {
+        "name": "Access keys left in the code",
+        "tech": "Secrets exposed in the code",
+        "what": "Database passwords, cloud or API keys hard-coded in the source. The day the code leaks, or a developer account is compromised, the attacker holds the keys to the house.",
+        "case": "Uber, 2016: attackers got into a private code repository using passwords from other leaks. They found a cloud storage access key there and took the data of 57 million riders and drivers. The company concealed the incident for a year.",
+        "fix": "Secrets live outside the code, in a dedicated vault, with minimal permissions and regular rotation. Automated detection blocks any secret slipped into the code.",
+        "question": "Would a leak of your code give access to your data?"
+      }
+    ],
+    "proofLabel": "How we work",
+    "proofTitle": "These protections are in the code from day one.",
+    "proofIntro": "On the Metpark customer portal, for example, every request checks that the requested file belongs to the logged-in subscriber, and supporting documents are encrypted.",
+    "ctaTitle": "Are you protected?",
+    "ctaText": "The Express Audit assesses your application in 48 hours: code, access control, dependencies, secrets, hosting. You get a clear report, priorities and a price range.",
+    "ctaNote": "€1,950 excl. VAT, fixed price. It is not a penetration test: for that, we work with a specialised partner.",
+    "ctaButton": "Order an Express Audit",
+    "sourcesTitle": "Sources",
+    "homeLink": "Why it has become critical"
   }
 }

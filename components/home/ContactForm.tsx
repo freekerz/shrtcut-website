@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_CONFIG } from "@/lib/contact";
@@ -19,6 +19,17 @@ const ContactForm = () => {
   const [sendFailed, setSendFailed] = useState(false);
   // Pour l'entonnoir Umami : "a commencé à remplir" -> "a envoyé".
   const [started, setStarted] = useState(false);
+
+  // Pré-sélection de l'offre via ?offre=audit|sprint|build|run (ex. depuis la
+  // page Sécurité). Lu au montage : la page reste statique.
+  useEffect(() => {
+    const offer = new URLSearchParams(window.location.search).get("offre");
+    if (offer && ["audit", "sprint", "build", "run"].includes(offer)) {
+      // Lecture unique de l'URL après hydratation (window absent au rendu statique).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setFormData((d) => ({ ...d, offerType: t(`contact.form.offers.${offer}`) }));
+    }
+  }, [t]);
 
   // Lien mailto pré-rempli avec le message du visiteur, en secours si l'envoi échoue.
   const fallbackMailto = () => {

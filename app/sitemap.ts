@@ -5,7 +5,7 @@ import { localizedUrl } from "@/lib/seo";
 
 // Pages publiques indexables. Les coquilles (estimation, case-studies) sont
 // exclues tant qu'elles n'ont pas de contenu (elles sont aussi en noindex).
-const PATHS = ["", "/mentions-legales"];
+const PATHS = ["", "/securite", "/mentions-legales"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.flatMap((path) =>

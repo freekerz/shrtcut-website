@@ -283,5 +283,63 @@
     "estimation": {
       "placeholder": "Outil d'estimation de projet — à construire."
     }
+  },
+  "securityPage": {
+    "meta": {
+      "title": "Sécurité applicative : l'IA a changé la donne — Shrtcut",
+      "description": "Avec l'IA générative, les attaques se multiplient et se simplifient. Trois failles applicatives classiques, des piratages connus, et comment s'en protéger."
+    },
+    "kicker": "Sécurité applicative",
+    "title": "L'IA a changé la donne. Pas les failles.",
+    "intro": [
+      "Chaque semaine apporte son récit de piratage. Ce qui change : les outils d'IA générative mettent à la portée d'attaquants peu expérimentés des techniques qui demandaient hier de vraies compétences. Repérer des cibles, rédiger des messages trompeurs, écrire du code malveillant.",
+      "L'ANSSI le dit sans détour : ces technologies peuvent améliorer le niveau, le volume et l'efficacité des attaques, en particulier contre les systèmes mal sécurisés.",
+      "Conséquence : on n'est plus attaqué parce qu'on est une cible de choix, mais parce qu'on est vulnérable. Pour une grande entreprise ou un service public, un point aveugle dans une application n'est plus un risque théorique."
+    ],
+    "anssiLink": "Lire la synthèse de l'ANSSI",
+    "flawsLabel": "Trois failles classiques",
+    "flawsTitle": "Les failles les plus exploitées ne sont pas exotiques.",
+    "flawsIntro": "Elles sont connues depuis des années, documentées par l'OWASP, la référence mondiale en sécurité applicative. Et elles se corrigent dans la conception même de l'application.",
+    "labels": {
+      "what": "En clair",
+      "case": "Ce qui s'est passé",
+      "fix": "Comment on l'évite",
+      "question": "La question à vous poser"
+    },
+    "flaws": [
+      {
+        "name": "Un utilisateur voit les données d'un autre",
+        "tech": "Contrôle d'accès défaillant (IDOR) · n° 1 du Top 10 OWASP 2025",
+        "what": "Un utilisateur connecté change un numéro dans l'adresse ou dans une requête, et l'application lui renvoie le dossier d'un autre client. Elle vérifie qu'il est connecté, pas que la donnée lui appartient.",
+        "case": "USPS, 2018 : une API du service postal américain permettait à tout titulaire d'un compte usps.com de consulter les données d'autres utilisateurs, soit environ 60 millions de comptes. First American, 2019 : environ 800 millions de documents immobiliers (relevés bancaires, pièces d'identité) étaient accessibles en changeant un numéro dans l'adresse d'un document.",
+        "fix": "Chaque accès est vérifié côté serveur : cette donnée appartient-elle à cet utilisateur ? Des identifiants impossibles à deviner, et des tests automatisés sur chaque point d'accès.",
+        "question": "Un client connecté peut-il ouvrir le dossier d'un autre en changeant un chiffre dans l'adresse ?"
+      },
+      {
+        "name": "Un formulaire qui parle directement à la base",
+        "tech": "Injection SQL · Top 10 OWASP 2025",
+        "what": "Un champ de saisie mal protégé permet à un attaquant de glisser des instructions que la base de données exécute : lire, modifier ou supprimer des données. La faille est connue depuis plus de vingt ans.",
+        "case": "TalkTalk, 2015 : l'opérateur britannique s'est fait voler les données de près de 157 000 clients via trois pages web vulnérables, héritées d'un rachat et jamais mises à niveau. Le régulateur britannique a infligé une amende record de 400 000 £, en jugeant l'attaque évitable avec des défenses connues.",
+        "fix": "Des requêtes paramétrées partout : un texte saisi n'est jamais exécuté. La validation des entrées, et l'inventaire des vieilles pages qu'on a oubliées.",
+        "question": "Savez-vous quelles anciennes pages de votre application sont encore en ligne ?"
+      },
+      {
+        "name": "Des clés d'accès oubliées dans le code",
+        "tech": "Secrets exposés dans le code",
+        "what": "Mots de passe de base de données, clés de services cloud ou d'API écrits en dur dans le code. Le jour où le code fuit, ou qu'un compte de développeur est compromis, l'attaquant a les clés de la maison.",
+        "case": "Uber, 2016 : des attaquants sont entrés dans un dépôt de code privé avec des mots de passe issus d'autres fuites. Ils y ont trouvé une clé d'accès au stockage cloud et récupéré les données de 57 millions d'utilisateurs et de chauffeurs. L'entreprise a caché l'incident pendant un an.",
+        "fix": "Les secrets vivent hors du code, dans un coffre dédié, avec des droits minimaux et un renouvellement régulier. Une détection automatique bloque tout secret glissé dans le code.",
+        "question": "Une fuite de votre code donnerait-elle accès à vos données ?"
+      }
+    ],
+    "proofLabel": "Notre façon de travailler",
+    "proofTitle": "Ces protections sont dans le code dès le premier jour.",
+    "proofIntro": "Sur l'espace client Metpark, par exemple, chaque requête vérifie que le dossier demandé appartient bien à l'abonné connecté, et les justificatifs sont chiffrés.",
+    "ctaTitle": "Êtes-vous à l'abri ?",
+    "ctaText": "L'Audit express fait l'état des lieux de votre application en 48 heures : code, contrôle des accès, dépendances, secrets, hébergement. Vous recevez un rapport clair, des priorités et un ordre de prix.",
+    "ctaNote": "1 950 € HT, prix fixe. Ce n'est pas un test d'intrusion : pour cela, nous travaillons avec un partenaire spécialisé.",
+    "ctaButton": "Commander un Audit express",
+    "sourcesTitle": "Sources",
+    "homeLink": "Pourquoi c'est devenu critique"
   }
 }
